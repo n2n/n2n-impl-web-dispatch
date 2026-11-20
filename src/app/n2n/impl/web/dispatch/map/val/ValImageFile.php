@@ -35,7 +35,7 @@ class ValImageFile extends SimplePropertyValidator {
 	private $corruptedErrorMessage;
 	
 	public function __construct($strict, $notSupportedErrorMessage = null, $corruptedErrorMessage = null) {
-		$this->strict = (boolean)$strict;
+		$this->strict = (bool)$strict;
 		$this->notSupportedErrorMessage = ValidationUtils::createMessage($notSupportedErrorMessage);
 		$this->corruptedErrorMessage = ValidationUtils::createMessage($corruptedErrorMessage);
 

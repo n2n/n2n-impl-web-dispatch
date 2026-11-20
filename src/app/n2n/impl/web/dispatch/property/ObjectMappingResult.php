@@ -31,7 +31,7 @@ class ObjectMappingResult extends MappingResult {
 	}
 	
 	public function setCreated($created) {
-		$this->created = (boolean) $created;
+		$this->created = (bool) $created;
 	}
 	
 }

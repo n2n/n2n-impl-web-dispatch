@@ -61,7 +61,7 @@ class StringArrayMag extends MagAdapter {
 	 * @param $mandatory
 	 */
 	public function setMandatory($mandatory) {
-		$this->mandatory = (boolean) $mandatory;
+		$this->mandatory = (bool) $mandatory;
 	}
 
 	/**

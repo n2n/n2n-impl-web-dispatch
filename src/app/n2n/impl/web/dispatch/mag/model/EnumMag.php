@@ -101,8 +101,8 @@ class EnumMag extends MagAdapter {
 	 * @param array $options
 	 */
 	public function setOptions(array $options) {
-		if (!$this->mandatory && !isset($options[null])) {
-			$this->options = array(null => null) + $options;
+		if (!$this->mandatory && !isset($options[''])) {
+			$this->options = array('' => null) + $options;
 		} else {
 			$this->options = $options;
 		}

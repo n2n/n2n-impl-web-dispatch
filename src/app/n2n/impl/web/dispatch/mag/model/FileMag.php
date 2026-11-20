@@ -63,15 +63,15 @@ class FileMag extends MagAdapter {
 		$this->inputAttrs = $inputAttrs;
 		$this->allowedExtensions = $allowedExtensions;
 		$this->inputAttrs = $inputAttrs;
-		$this->checkImageResourceMemory = (boolean) $checkImageResourceMemory;
-		$this->mandatory = (boolean) $mandatory;
+		$this->checkImageResourceMemory = (bool) $checkImageResourceMemory;
+		$this->mandatory = (bool) $mandatory;
 	}
 
 	/**
 	 * @param bool $mandatory
 	 */
 	public function setMandatory($mandatory) {
-		$this->mandatory = (boolean) $mandatory;
+		$this->mandatory = (bool) $mandatory;
 	}
 
 	/**
