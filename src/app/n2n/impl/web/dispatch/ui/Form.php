@@ -71,6 +71,7 @@ class Form {
 				->getBaseMappingResult()->getObject()));
 		$this->dispatchTargetEncoder = new DispatchTargetEncoder(
 				$view->getN2nContext()->lookup(DispatchContext::class)->getDispatchTargetCoder());
+		$this->dispatchTarget->csrfToken = $view->getHttpContext()->getSession()->getCsrfToken();
 		$this->method = Method::createFromString($method);
 		if ($enctype !== null) $this->setEnctype($enctype);
 	}
