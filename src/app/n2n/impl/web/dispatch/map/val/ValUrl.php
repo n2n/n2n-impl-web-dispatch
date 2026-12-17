@@ -24,6 +24,7 @@ namespace n2n\impl\web\dispatch\map\val;
 use n2n\web\dispatch\map\val\SimplePropertyValidator;
 use n2n\web\dispatch\map\val\ValidationUtils;
 use n2n\util\uri\Url;
+use n2n\util\ex\ParseException;
 
 class ValUrl extends SimplePropertyValidator {
 	const DEFAULT_ERROR_TEXT_CODE_INVALID = 'n2n.dispatch.val.ValUrl.invalid';
@@ -66,8 +67,12 @@ class ValUrl extends SimplePropertyValidator {
 	 */
 	public static function isUrl($url, bool $schemeRequired = true) {
 		try {
-			$url = Url::create($url)->toIdnaAsciiString();
-		} catch (\InvalidArgumentException $e) {
+			$url = Url::parse($url)?->toIdnaAsciiString();
+		} catch (ParseException $e) {
+			return false;
+		}
+
+		if ($url === null) {
 			return false;
 		}
 		
